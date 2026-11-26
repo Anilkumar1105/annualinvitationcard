@@ -1,0 +1,504 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Annual Day Celebration 2026</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #080d25;
+    color: white;
+    overflow-x: hidden;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 50px 15px;
+    background:
+        radial-gradient(circle at 50% 30%, #35477d, transparent 55%),
+        linear-gradient(135deg, #080d25, #18264f);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 15px;
+    border: 1px solid #d8ae60;
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    animation: fadeIn 2s ease;
+}
+
+.logo {
+    font-size: 65px;
+    animation: float 3s infinite ease-in-out;
+}
+
+.subtitle {
+    color: #ffdb91;
+    letter-spacing: 5px;
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(45px, 9vw, 100px);
+    font-weight: 800;
+    color: #ffdc8a;
+    text-shadow: 0 0 30px #c99736;
+}
+
+.hero h2 {
+    font-size: clamp(18px, 4vw, 32px);
+    letter-spacing: 7px;
+}
+
+.gold-line {
+    width: 120px;
+    height: 3px;
+    background: #ffd77a;
+    margin: 25px auto;
+}
+
+.welcome {
+    max-width: 650px;
+    margin: auto;
+    line-height: 2;
+    color: #e0e4f5;
+}
+
+.invite-btn {
+    background: linear-gradient(45deg, #d69b36, #ffe3a0);
+    color: #171126;
+    padding: 14px 35px;
+    border-radius: 40px;
+    font-weight: bold;
+    margin-top: 30px;
+    border: none;
+    transition: .3s;
+}
+
+.invite-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 25px #ffda80;
+    background: #ffe3a0;
+}
+
+.invitation-section {
+    padding: 80px 15px;
+    display: none;
+    background: #101735;
+}
+
+.invitation-card {
+    max-width: 750px;
+    margin: auto;
+    padding: 12px;
+    background: linear-gradient(135deg, #b88635, #ffe6a2, #a66c20);
+    border-radius: 8px;
+    animation: appear 1.2s ease;
+}
+
+.card-border {
+    text-align: center;
+    padding: 55px 25px;
+    color: #3c2450;
+    background: #fff8e9;
+    border: 3px double #a87932;
+}
+
+.small-title {
+    letter-spacing: 4px;
+    font-size: 12px;
+    color: #99712b;
+}
+
+.card-border h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 8vw, 65px);
+    color: #9b651c;
+}
+
+.year {
+    letter-spacing: 5px;
+    font-weight: bold;
+}
+
+.divider {
+    width: 100px;
+    height: 2px;
+    background: #b48a3b;
+    margin: 25px auto;
+}
+
+.invite-text {
+    max-width: 500px;
+    margin: 20px auto;
+    line-height: 2;
+}
+
+.school-name {
+    color: #875619;
+    margin: 25px 0;
+    font-weight: bold;
+}
+
+.event-info {
+    margin: 15px;
+}
+
+.card-border h4 {
+    color: #a36b1f;
+    margin-top: 20px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.closing {
+    font-family: 'Playfair Display', serif;
+    color: #94611d;
+    margin-top: 20px;
+}
+
+.footer-text {
+    line-height: 2;
+    margin-top: 25px;
+}
+
+.programs {
+    padding-top: 70px;
+    padding-bottom: 70px;
+}
+
+.programs h2 {
+    font-family: 'Playfair Display', serif;
+    color: #ffda8a;
+}
+
+.program-card {
+    background: #18254c;
+    padding: 35px 20px;
+    border: 1px solid #b28b42;
+    border-radius: 15px;
+    height: 100%;
+    transition: .3s;
+}
+
+.program-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 20px #d5a74d55;
+}
+
+.program-card h3 {
+    font-size: 45px;
+}
+
+.program-card h5 {
+    color: #ffda8a;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #aaa;
+    background: #080d25;
+}
+
+.particle {
+    position: fixed;
+    color: #ffd77a;
+    pointer-events: none;
+    animation: fall linear forwards;
+    z-index: 10;
+}
+
+@keyframes float {
+    50% { transform: translateY(-15px); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: scale(.85); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@media(max-width: 576px) {
+    .hero h2 {
+        letter-spacing: 3px;
+    }
+
+    .card-border {
+        padding: 40px 15px;
+    }
+
+    .subtitle {
+        letter-spacing: 3px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO SECTION -->
+<section class="hero">
+
+    <div class="hero-content container">
+
+        <div class="logo">🎓</div>
+
+        <p class="subtitle">CORDIALLY INVITES YOU TO</p>
+
+        <h1>ANNUAL DAY</h1>
+
+        <h2>CELEBRATION 2026</h2>
+
+        <div class="gold-line"></div>
+
+        <p class="welcome">
+            An evening of talent, achievement, joy and celebration.
+            Join us as we celebrate the success and creativity
+            of our wonderful students.
+        </p>
+
+        <button class="btn invite-btn" onclick="showInvitation()">
+            ✨ OPEN INVITATION ✨
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- INVITATION CARD -->
+<section class="invitation-section" id="invitation">
+
+    <div class="invitation-card">
+
+        <div class="card-border">
+
+            <p class="small-title">
+                YOU ARE CORDIALLY INVITED
+            </p>
+
+            <h2>Annual Day</h2>
+
+            <p class="year">CELEBRATIONS 2026</p>
+
+            <div class="divider"></div>
+
+            <p class="invite-text">
+                With immense pleasure and happiness,
+                we cordially invite you to grace the occasion
+                of our Annual Day Celebration.
+
+                Your valuable presence will make this event
+                more memorable and meaningful.
+            </p>
+
+            <h3 class="school-name">
+                YOUR SCHOOL / COLLEGE NAME
+            </h3>
+
+            <div class="divider"></div>
+
+            <p class="event-info">
+                📅 <b>Date:</b> 20 December 2026
+            </p>
+
+            <p class="event-info">
+                ⏰ <b>Time:</b> 5:00 PM onwards
+            </p>
+
+            <p class="event-info">
+                📍 <b>Venue:</b> School / College Auditorium
+            </p>
+
+            <div class="divider"></div>
+
+            <h4>CHIEF GUEST</h4>
+            <p>Chief Guest Name</p>
+
+            <h4>GUEST OF HONOUR</h4>
+            <p>Guest Name</p>
+
+            <div class="divider"></div>
+
+            <h4>PROGRAM HIGHLIGHTS</h4>
+
+            <p>🎭 Cultural Performances</p>
+            <p>💃 Dance & Music</p>
+            <p>🏆 Prize Distribution</p>
+            <p>🎤 Special Guest Address</p>
+
+            <div class="divider"></div>
+
+            <h3 class="closing">
+                We Await Your Presence!
+            </h3>
+
+            <p class="footer-text">
+                With Best Regards,<br>
+                <b>Management, Principal, Staff & Students</b>
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PROGRAM HIGHLIGHTS -->
+<section class="programs container text-center">
+
+    <h2>✨ Evening Highlights ✨</h2>
+
+    <p class="text-light mt-3">
+        A celebration of creativity, excellence and talent.
+    </p>
+
+    <div class="row g-4 mt-3">
+
+        <div class="col-md-4">
+            <div class="program-card">
+                <h3>💃</h3>
+                <h5>Cultural Programs</h5>
+                <p>Dance, music and amazing performances.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="program-card">
+                <h3>🏆</h3>
+                <h5>Prize Distribution</h5>
+                <p>Celebrating student achievements.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="program-card">
+                <h3>🎭</h3>
+                <h5>Special Performances</h5>
+                <p>Enjoy wonderful student talents.</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer>
+    © 2026 Annual Day Celebration | All Rights Reserved
+</footer>
+
+
+<script>
+
+// OPEN INVITATION
+function showInvitation() {
+
+    const invitation = document.getElementById("invitation");
+
+    invitation.style.display = "block";
+
+    invitation.scrollIntoView({
+        behavior: "smooth"
+    });
+
+    createConfetti();
+}
+
+
+// CONFETTI ANIMATION
+function createConfetti() {
+
+    const symbols = ["✨", "⭐", "🌸", "✦", "🎉"];
+
+    for (let i = 0; i < 60; i++) {
+
+        const particle = document.createElement("div");
+
+        particle.className = "particle";
+
+        particle.innerHTML =
+            symbols[Math.floor(Math.random() * symbols.length)];
+
+        particle.style.left = Math.random() * 100 + "vw";
+        particle.style.top = "-20px";
+
+        particle.style.fontSize =
+            (12 + Math.random() * 20) + "px";
+
+        particle.style.animationDuration =
+            (3 + Math.random() * 4) + "s";
+
+        document.body.appendChild(particle);
+
+        setTimeout(() => {
+            particle.remove();
+        }, 7000);
+    }
+}
+
+
+// BACKGROUND SPARKLE EFFECT
+setInterval(() => {
+
+    const sparkle = document.createElement("div");
+
+    sparkle.className = "particle";
+    sparkle.innerHTML = "✦";
+
+    sparkle.style.left = Math.random() * 100 + "vw";
+    sparkle.style.top = "-20px";
+
+    sparkle.style.animationDuration = "5s";
+
+    document.body.appendChild(sparkle);
+
+    setTimeout(() => sparkle.remove(), 5000);
+
+}, 500);
+
+</script>
+
+</body>
+</html>
